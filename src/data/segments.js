@@ -12,7 +12,7 @@ export const SEGMENTS = [
     correct: "Vaš je račun izbrisan zbog sumnjive aktivnosti.",
     variants: [
       { target: "Vaš je račun izbrisan zbog sumnjive aktivnosti.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Accurate and natural." },
-      { target: "Vaš je račun izbrisan zbog sumljive aktivnosti.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Sumljive' is misspelled -- should be 'sumnjive'." },
+      { target: "Vaš je račun izbrisan zbog sumljive aktivnosti.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Sumljive' is misspelled – should be 'sumnjive'." },
       { target: "Vaš je račun izbrisan zbog sumnjive aktivnosti", hasError: true, category: "Language", subcategory: "Punctuation", severity: "Minor", explanation: "Missing full stop at the end of the sentence." },
     ]
   },
@@ -21,15 +21,15 @@ export const SEGMENTS = [
     correct: "Sakupi svih 5 kristala za otključavanje završne razine.",
     variants: [
       { target: "Sakupi svih 5 kristala za otključavanje završne razine.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Clean and accurate." },
-      { target: "Sakupi sve 5 kristale za otključavanje završne razine.", hasError: true, category: "Language", subcategory: "Grammar/Syntax", severity: "Minor", explanation: "'Sve 5 kristale' is incorrect -- should be 'svih 5 kristala' (genitive plural)." },
-      { target: "Sakupi svih 5 kristala za otkljucavanje završne razine.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Otkljucavanje' is missing the diacritic -- should be 'otključavanje'." },
+      { target: "Sakupi sve 5 kristale za otključavanje završne razine.", hasError: true, category: "Language", subcategory: "Grammar/Syntax", severity: "Minor", explanation: "'Sve 5 kristale' is incorrect – should be 'svih 5 kristala' (genitive plural)." },
+      { target: "Sakupi svih 5 kristala za otkljucavanje završne razine.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Otkljucavanje' is missing the diacritic – should be 'otključavanje'." },
     ]
   },
   {
     id: 4, source: "Warning: Low battery. Charge your device.",
     correct: "Upozorenje: Baterija je slaba. Napunite svoj uređaj.",
     variants: [
-      { target: "Upozorenje: Baterija je slaba. Napunite vaš uređaj.", hasError: true, category: "Language", subcategory: "Grammar/Syntax", severity: "Minor", explanation: "'Vaš uređaj' should be 'svoj uređaj' -- the reflexive possessive is required when the possessor is the subject of the imperative." },
+      { target: "Upozorenje: Baterija je slaba. Napunite vaš uređaj.", hasError: true, category: "Language", subcategory: "Grammar/Syntax", severity: "Minor", explanation: "'Vaš uređaj' should be 'svoj uređaj' – the reflexive possessive is required when the possessor is the subject of the imperative." },
       { target: "Upozorenje Baterija je slaba. Napunite svoj uređaj.", hasError: true, category: "Language", subcategory: "Punctuation", severity: "Minor", explanation: "Missing colon after 'Upozorenje'." },
       { target: "Upozorenje: Baterija je slaba. Napunite svoj uređaj.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Clean and accurate." },
     ]
@@ -47,7 +47,7 @@ export const SEGMENTS = [
     correct: "Završi misiju da zaradiš 500 zlatnika.",
     variants: [
       { target: "Završi misiju da zaradiš 500 zlatnika.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Accurate and natural." },
-      { target: "Završi misiju da zaradiš 5000 zlatnika.", hasError: true, category: "Accuracy", subcategory: "Numbers", severity: "Critical", explanation: "500 was changed to 5000 -- a critical number error." },
+      { target: "Završi misiju da zaradiš 5000 zlatnika.", hasError: true, category: "Accuracy", subcategory: "Numbers", severity: "Critical", explanation: "500 was changed to 5000 – a critical number error." },
     ]
   },
   {
@@ -63,7 +63,7 @@ export const SEGMENTS = [
     correct: "Mač nanosi 120 štete po udarcu.",
     variants: [
       { target: "Mač nanosi 120 štete po udarcu.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Accurate and natural." },
-      { target: "Mač nanosi 1200 štete po udarcu.", hasError: true, category: "Accuracy", subcategory: "Numbers", severity: "Critical", explanation: "120 was changed to 1200 -- a critical number error." },
+      { target: "Mač nanosi 1200 štete po udarcu.", hasError: true, category: "Accuracy", subcategory: "Numbers", severity: "Critical", explanation: "120 was changed to 1200 – a critical number error." },
     ]
   },
   {
@@ -71,8 +71,8 @@ export const SEGMENTS = [
     correct: "Članovi mogu pristupiti dijeljenom inventaru.",
     variants: [
       { target: "Članovi mogu pristupiti dijeljenom inventaru.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Clean and accurate." },
-      { target: "Članovi mogu pristupiti dijeljenom inventaru ceha.", hasError: true, category: "Accuracy", subcategory: "Addition", severity: "Minor", explanation: "'Ceha' (guild) was added -- not present in the source." },
-      { target: "Članovi mogu pristupti dijeljenom inventaru.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Pristupti' is a typo -- should be 'pristupiti'." },
+      { target: "Članovi mogu pristupiti dijeljenom inventaru ceha.", hasError: true, category: "Accuracy", subcategory: "Addition", severity: "Minor", explanation: "'Ceha' (guild) was added – not present in the source." },
+      { target: "Članovi mogu pristupti dijeljenom inventaru.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Pristupti' is a typo – should be 'pristupiti'." },
     ]
   },
   {
@@ -88,15 +88,15 @@ export const SEGMENTS = [
     correct: "Napitak odmah vraća 50 bodova.",
     variants: [
       { target: "Napitak odmah vraća 50 bodova.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Clean and accurate." },
-      { target: "Napitak odmah vraća 500 bodova.", hasError: true, category: "Accuracy", subcategory: "Numbers", severity: "Critical", explanation: "50 was changed to 500 -- a critical number error." },
-      { target: "Napitak odmah vraca 50 bodova.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Vraca' is missing the diacritic -- should be 'vraća'." },
+      { target: "Napitak odmah vraća 500 bodova.", hasError: true, category: "Accuracy", subcategory: "Numbers", severity: "Critical", explanation: "50 was changed to 500 – a critical number error." },
+      { target: "Napitak odmah vraca 50 bodova.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Vraca' is missing the diacritic – should be 'vraća'." },
     ]
   },
   {
     id: 12, source: "You are disconnected.",
     correct: "Odspojeni ste.",
     variants: [
-      { target: "Otspojen ste.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Otspojen' is misspelled -- should be 'Odspojeni'." },
+      { target: "Otspojen ste.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Otspojen' is misspelled – should be 'Odspojeni'." },
       { target: "Odspojeni ste.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Clean and accurate." },
       { target: "Odspojeni ste", hasError: true, category: "Language", subcategory: "Punctuation", severity: "Minor", explanation: "Missing full stop at the end." },
     ]
@@ -115,7 +115,7 @@ export const SEGMENTS = [
     correct: "Nova sezona počinje 25. prosinca.",
     variants: [
       { target: "Nova sezona počinje 25. prosinca.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Date correctly formatted for Croatian." },
-      { target: "Nova sezona počinje 25 prosinca.", hasError: true, category: "Language", subcategory: "Punctuation", severity: "Minor", explanation: "Missing full stop after '25' -- Croatian date format requires '25.'." },
+      { target: "Nova sezona počinje 25 prosinca.", hasError: true, category: "Language", subcategory: "Punctuation", severity: "Minor", explanation: "Missing full stop after '25' – Croatian date format requires '25.'." },
     ]
   },
   {
@@ -124,14 +124,14 @@ export const SEGMENTS = [
     variants: [
       { target: "Postignuće otključano: Majstor Sjena!", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Clean and accurate." },
       { target: "Postignuće otključano Majstor Sjena!", hasError: true, category: "Language", subcategory: "Punctuation", severity: "Minor", explanation: "Missing colon after 'otključano'." },
-      { target: "Postignuce otključano: Majstor Sjena!", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Postignuce' is missing the diacritic -- should be 'Postignuće'." },
+      { target: "Postignuce otključano: Majstor Sjena!", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Postignuce' is missing the diacritic – should be 'Postignuće'." },
     ]
   },
   {
     id: 16, source: "Your skills are transferable across all game modes.",
     correct: "Vaše su vještine prenosive kroz sve načine igre.",
     variants: [
-      { target: "Vaše vještine su prenosiv kroz sve načine igre.", hasError: true, category: "Language", subcategory: "Grammar/Syntax", severity: "Major", explanation: "'Prenosiv' does not agree with 'vještine' -- should be 'prenosive'." },
+      { target: "Vaše vještine su prenosiv kroz sve načine igre.", hasError: true, category: "Language", subcategory: "Grammar/Syntax", severity: "Major", explanation: "'Prenosiv' does not agree with 'vještine' – should be 'prenosive'." },
       { target: "Vaše su vještine prenosive kroz sve načine igre.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Correct agreement and natural word order." },
     ]
   },
@@ -140,8 +140,8 @@ export const SEGMENTS = [
     correct: "Kliknite ovdje da biste saznali više o našoj politici privatnosti.",
     variants: [
       { target: "Kliknite ovdje da biste saznali više o našoj politici privatnosti.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Accurate and natural." },
-      { target: "Kliknite ovdje da biste saznali vise o našoj politici privatnosti.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Vise' is missing the diacritic -- should be 'više'." },
-      { target: "Kliknite ovdje da biste saznali više o nasoj politici privatnosti.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Nasoj' is missing the diacritic -- should be 'našoj'." },
+      { target: "Kliknite ovdje da biste saznali vise o našoj politici privatnosti.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Vise' is missing the diacritic – should be 'više'." },
+      { target: "Kliknite ovdje da biste saznali više o nasoj politici privatnosti.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Nasoj' is missing the diacritic – should be 'našoj'." },
     ]
   },
   {
@@ -149,7 +149,7 @@ export const SEGMENTS = [
     correct: "Događaj završava za 3 dana, 4 sata i 12 minuta.",
     variants: [
       { target: "Događaj završava za 3 dana, 4 sata i 12 minuta.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Numbers and time correctly formatted." },
-      { target: "Događaj završava za 3 dana, 4 sata i 120 minuta.", hasError: true, category: "Accuracy", subcategory: "Numbers", severity: "Critical", explanation: "12 was changed to 120 -- a critical number error." },
+      { target: "Događaj završava za 3 dana, 4 sata i 120 minuta.", hasError: true, category: "Accuracy", subcategory: "Numbers", severity: "Critical", explanation: "12 was changed to 120 – a critical number error." },
       { target: "Događaj završava za 3 dana 4 sata i 12 minuta.", hasError: true, category: "Language", subcategory: "Punctuation", severity: "Minor", explanation: "Missing comma after '3 dana'." },
     ]
   },
@@ -157,7 +157,7 @@ export const SEGMENTS = [
     id: 19, source: "Tap the screen to jump over obstacles.",
     correct: "Dodirnite zaslon kako biste preskočili prepreke.",
     variants: [
-      { target: "Dodirnite zaslon kako biste prekočili prepreke.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Prekočili' is misspelled -- should be 'preskočili'." },
+      { target: "Dodirnite zaslon kako biste prekočili prepreke.", hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor", explanation: "'Prekočili' is misspelled – should be 'preskočili'." },
       { target: "Dodirnite zaslon kako biste preskočili prepreke.", hasError: false, category: null, subcategory: null, severity: null, explanation: "No errors. Natural and accurate." },
     ]
   },

@@ -1,14 +1,16 @@
 import { C, css } from "../theme.js";
-import Leaderboard from "./Leaderboard.jsx";
+import { Boards } from "./Leaderboard.jsx";
+import AccountPanel from "./AccountPanel.jsx";
+import { backendConfigured } from "../lib/config.js";
 
-export default function HomeScreen({ onStart, leaderboard }) {
+export default function HomeScreen({ onStart, leaderboard, account }) {
   return (
     <div style={{ maxWidth: 680, margin: "0 auto", textAlign: "center", paddingTop: 32 }}>
       <h1 style={{ margin: "0 0 8px", fontSize: 34, fontWeight: 900, fontFamily: "Georgia, serif" }}>
         <span style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.primaryLight})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>LQA</span>
         <span style={{ color: C.text }}> Challenge</span>
       </h1>
-      <p style={{ color: C.textMute, marginBottom: 32, fontSize: 14 }}>EN to HR localization quality game -- 10 rounds, find the errors, beat the leaderboard</p>
+      <p style={{ color: C.textMute, marginBottom: 32, fontSize: 14 }}>EN to HR localization quality game – 10 rounds, find the errors, beat the leaderboard</p>
 
       <div style={{ ...css.card, textAlign: "left", marginBottom: 24 }}>
         <div style={css.label}>How to play</div>
@@ -31,10 +33,14 @@ export default function HomeScreen({ onStart, leaderboard }) {
 
       <button style={{ ...css.btn, fontSize: 16, padding: "14px 48px", marginBottom: 32 }} onClick={onStart}>Start Game</button>
 
-      {leaderboard.length > 0 && <Leaderboard entries={leaderboard} />}
+      <AccountPanel account={account} place="home" />
+
+      <Boards shared={account.board} local={leaderboard} />
 
       <p style={{ marginTop: 24, fontSize: 11.5, color: C.textMute }}>
-        Runs entirely in your browser. The leaderboard lives in your browser's localStorage; nothing is uploaded.
+        {backendConfigured
+          ? "Playing without an account keeps your runs in this browser and uploads nothing; the public leaderboard is loaded from Supabase. If you sign in with GitHub, your runs and the display name you choose are stored there. \"Delete my data\" on the results screen removes them, along with your sign-in record."
+          : "Runs entirely in your browser. The leaderboard lives in your browser's localStorage; nothing is uploaded."}
       </p>
     </div>
   );
