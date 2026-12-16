@@ -8,7 +8,7 @@ export default function HomeScreen({ onStart, leaderboard }) {
         <span style={{ background: `linear-gradient(135deg, ${C.primary}, ${C.primaryLight})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>LQA</span>
         <span style={{ color: C.text }}> Challenge</span>
       </h1>
-      <p style={{ color: C.textMute, marginBottom: 32, fontSize: 14 }}>EN to HR localization quality game -- 10 rounds, find the errors, beat the leaderboard</p>
+      <p style={{ color: C.textMute, marginBottom: 32, fontSize: 14 }}>EN to HR localization quality game – 10 rounds, find the errors, beat the leaderboard</p>
 
       <div style={{ ...css.card, textAlign: "left", marginBottom: 24 }}>
         <div style={css.label}>How to play</div>
