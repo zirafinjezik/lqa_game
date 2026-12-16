@@ -25,7 +25,7 @@ export function pickRounds() {
 
 export function calcRoundScore(seg, answer, timeLeft) {
   if (!seg.hasError && answer.verdict === "pass") return { points: 80 + Math.floor(timeLeft * 0.5), breakdown: "Correct PASS!" };
-  if (!seg.hasError && answer.verdict === "error") return { points: 0, breakdown: "Wrong -- no error here." };
+  if (!seg.hasError && answer.verdict === "error") return { points: 0, breakdown: "Wrong – no error here." };
   if (seg.hasError && answer.verdict === "pass") return { points: 0, breakdown: "Missed the error!" };
   if (seg.hasError && answer.verdict === "error") {
     const catOk = answer.category === seg.category;

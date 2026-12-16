@@ -16,7 +16,7 @@ export default function GameScreen({ rounds, onFinish }) {
   const total = rounds.length;
 
   const handleTimeout = useCallback(() => {
-    setResult({ points: 0, breakdown: "⏱ Time's up -- no answer submitted." });
+    setResult({ points: 0, breakdown: "⏱ Time's up – no answer submitted." });
     setHistory(prev => [...prev, { seg, answer: { verdict: null }, points: 0, timedOut: true }]);
   }, [seg]);
 
@@ -158,7 +158,7 @@ export default function GameScreen({ rounds, onFinish }) {
                 <div style={{ fontSize: 13, color: C.primary, fontWeight: 700 }}>{seg.category} / {seg.subcategory} / {seg.severity}</div>
               </div>
             )}
-            {!seg.hasError && <div style={{ fontSize: 13, color: C.pass, fontWeight: 700 }}>No error -- PASS ✓</div>}
+            {!seg.hasError && <div style={{ fontSize: 13, color: C.pass, fontWeight: 700 }}>No error – PASS ✓</div>}
           </div>
           {seg.hasError && (() => {
             const d = diffWords(seg.target, seg.correct);
