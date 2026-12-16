@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calcRoundScore, pickRounds, SEV_POINTS, ROUND_TIME } from "./scoring.js";
+import { calcRoundScore, pickRounds, SEV_POINTS, ROUND_TIME, MAX_SCORE } from "./scoring.js";
 import { SEGMENTS, CATEGORIES, SEVERITIES } from "../data/segments.js";
 
 const errorSeg = { hasError: true, category: "Language", subcategory: "Spelling/Typos", severity: "Minor" };
@@ -114,5 +114,20 @@ describe("segment data integrity", () => {
 
   it("ROUND_TIME is a positive number of seconds", () => {
     expect(ROUND_TIME).toBeGreaterThan(0);
+  });
+});
+
+describe("MAX_SCORE", () => {
+  it("matches the score ceiling enforced by the database", () => {
+    // If this fails, the scoring rules moved: update the CHECK on runs.score in
+    // supabase/migrations and bump TAXONOMY_VERSION in src/lib/config.js.
+    expect(MAX_SCORE).toBe(1090);
+  });
+
+  it("is an upper bound for any single round", () => {
+    const best = { hasError: true, category: "Accuracy", severity: "Critical" };
+    const perfect = calcRoundScore(best, { verdict: "error", category: "Accuracy", severity: "Critical" }, ROUND_TIME).points;
+    const cleanPass = calcRoundScore({ hasError: false }, { verdict: "pass" }, ROUND_TIME).points;
+    expect(7 * perfect + 3 * cleanPass).toBe(MAX_SCORE);
   });
 });

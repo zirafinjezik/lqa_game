@@ -1,6 +1,6 @@
 # LQA Challenge
 
-A gamified Localization Quality Assurance training tool for EN→HR game localization. Players review translation segments under time pressure, identify errors, classify them by MQM category and severity, and track high scores on a local leaderboard.
+A gamified Localization Quality Assurance training tool for EN→HR game localization. Players review translation segments under time pressure, identify errors, classify them by MQM category and severity, and compete on a shared leaderboard. Playing needs no account; signing in with GitHub is optional.
 
 **Live demo:** [game.zirafinjezik.hr](https://game.zirafinjezik.hr)
 
@@ -21,7 +21,8 @@ A gamified Localization Quality Assurance training tool for EN→HR game localiz
 - **Error classification**: if an error is found, classify it by MQM category (Accuracy, Language) and severity (Minor, Major, Critical)
 - **Scoring system**: points awarded based on correct identification, accurate classification, and speed (time bonus)
 - **Skill ranking**: final scores translate to titles (LQA Expert, Senior Reviewer, Junior Tester)
-- **Persistent leaderboard**: scores are saved in your browser and persist across sessions
+- **Shared leaderboard**: each signed-in player's best run, under a display name they choose
+- **Run history**: every finished run is kept, in your account if you sign in with GitHub, otherwise in your browser
 
 ---
 
@@ -76,7 +77,9 @@ Time bonus = remaining seconds × 0.5
 
 - React 19 with Hooks
 - Vite
-- localStorage-backed leaderboard (per browser)
+- Supabase (Postgres, row-level security, GitHub OAuth) for the shared leaderboard and run history
+- localStorage for anonymous play and as the offline fallback
+- Vitest; the database access rules are tested against an in-memory Postgres (PGlite)
 - Deployed on Vercel
 
 ---
@@ -92,6 +95,42 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
+Without a Supabase project configured, the game runs browser-only with a local leaderboard. `npm test` runs the unit tests and the database access-rule tests; neither needs a Supabase project.
+
+---
+
+## Shared Leaderboard and Accounts
+
+**How it behaves**
+
+- Anonymous play is the default. There is no sign-in gate and nothing about accounts on the start screen.
+- The results screen offers "Sign in with GitHub to keep your run history". First sign-in asks for a display name, prefilled with the GitHub handle and editable later. The leaderboard shows that name only.
+- Runs played while signed in are stored as verified and count for the leaderboard. Runs played earlier in the same browser are imported into the account as history, marked unverified, and never count.
+- Every run carries a `taxonomy_version`. The leaderboard only compares runs from the same version, because the category set has changed before.
+- If Supabase can't be reached, the game falls back to localStorage and keeps working.
+
+**Data model** (`supabase/migrations/0001_shared_leaderboard.sql`)
+
+| Object | Purpose | Access |
+|---|---|---|
+| `profiles` | Display name per user | Owner reads and writes their own row |
+| `runs` | One row per finished game | Owner reads and inserts their own rows; no updates, no deletes |
+| `leaderboard` (view) | Best verified run per user and taxonomy version | Readable by everyone; exposes display name and score only |
+| `delete_my_account()` | Removes the caller's sign-in record, profile and runs | Signed-in users, for themselves only |
+
+`supabase/rls.test.js` runs the migration in an in-memory Postgres and checks these rules with two accounts and an anonymous visitor.
+
+**What it does not do**
+
+Scores are calculated in the browser. The database rejects impossible values (score ceiling, minimum duration for a verified run, required taxonomy version), but a signed-in user who calls the API directly can still submit a plausible score they did not earn. Closing that gap needs server-side scoring, which this project does not have.
+
+**Setup**
+
+1. Create a Supabase project and run `supabase/migrations/0001_shared_leaderboard.sql` in the SQL editor.
+2. In Supabase, enable the GitHub provider under Authentication and copy its callback URL into a new GitHub OAuth app. The client ID and secret go into the Supabase provider settings, not into this repo.
+3. Add the site URL (and `http://localhost:5173` for local work) to the allowed redirect URLs in Supabase.
+4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example`). Both are public values; the row-level security policies are what protect the data.
+
 ---
 
 ## Potential Extensions
@@ -99,6 +138,7 @@ Open `http://localhost:5173` in your browser.
 - Additional language pairs (EN→DE, EN→ES)
 - Expanded segment pool with difficulty tiers
 - Team/organization leaderboards
+- Server-side scoring, so leaderboard entries can't be submitted by hand
 - Analytics dashboard showing error type performance over time
 - Integration with real LQA workflows for reviewer calibration
 
@@ -127,7 +167,11 @@ This tool is part of a set of three open-source LQA tools built around the full 
 
 ## Privacy
 
-The game runs entirely in your browser. The leaderboard is stored in your browser's localStorage only; no scores, names, or gameplay data are uploaded or transmitted. Hosting (Vercel) logs standard access data such as IP addresses.
+**Playing without an account:** your runs and any name you save stay in your browser's localStorage. No scores, names or gameplay data are uploaded. The page loads the public leaderboard from Supabase, which, like the hosting (Vercel), logs standard access data such as IP addresses.
+
+**If you sign in with GitHub:** Supabase stores your sign-in record (what GitHub shares at sign-in: account ID, handle, name, avatar URL and email address), the display name you choose, and your runs (score, duration, per-category counts, date). Only the display name and your best score are public.
+
+**Deleting your data:** "Delete my data" on the results screen removes your sign-in record, display name and all runs immediately. Signing out alone deletes nothing.
 
 ## License
 

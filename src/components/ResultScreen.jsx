@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { C, css } from "../theme.js";
 import { summarize } from "../lib/summary.js";
-import Leaderboard from "./Leaderboard.jsx";
+import { Boards } from "./Leaderboard.jsx";
+import AccountPanel from "./AccountPanel.jsx";
 import { shareText } from "../lib/share.js";
 
 function Bar({ value, max, color }) {
@@ -57,7 +58,7 @@ function Breakdown({ history }) {
   );
 }
 
-export default function ResultScreen({ score, history = [], leaderboard = [], onRestart, onSave }) {
+export default function ResultScreen({ score, history = [], leaderboard = [], account, savedTo, onRestart, onSave }) {
   const [name, setName] = useState("");
   const [saved, setSaved] = useState(false);
   const [showBoard, setShowBoard] = useState(false);
@@ -98,9 +99,15 @@ export default function ResultScreen({ score, history = [], leaderboard = [], on
 
       <Breakdown history={history} />
 
-      {!saved ? (
+      {account.status === "signed-in" && savedTo === null ? (
+        <div style={{ ...css.card, textAlign: "center", color: C.textMute, fontSize: 14 }}>Saving your run…</div>
+      ) : savedTo === "account" ? (
+        <div style={{ ...css.card, textAlign: "center", color: C.pass, fontWeight: 700, fontSize: 15 }}>
+          Run saved to your history. Your best run shows on the leaderboard. 🦒
+        </div>
+      ) : !saved ? (
         <div style={{ ...css.card, textAlign: "left" }}>
-          <label style={css.label}>Save your score to the leaderboard</label>
+          <label style={css.label}>{account.board ? "Save your score on this device" : "Save your score to the leaderboard"}</label>
           <div style={{ display: "flex", gap: 10 }}>
             <input
               style={{ background: C.bg, border: `1px solid ${C.border}`, borderRadius: 8, color: C.text, padding: "10px 12px", fontSize: 13, flex: 1, outline: "none" }}
@@ -115,7 +122,7 @@ export default function ResultScreen({ score, history = [], leaderboard = [], on
         </div>
       ) : (
         <div style={{ ...css.card, textAlign: "center", color: C.pass, fontWeight: 700, fontSize: 15 }}>
-          Score saved to the leaderboard! 🦒
+          {account.board ? "Score saved on this device! 🦒" : "Score saved to the leaderboard! 🦒"}
         </div>
       )}
 
@@ -130,7 +137,9 @@ export default function ResultScreen({ score, history = [], leaderboard = [], on
         </button>
       </div>
 
-      {showBoard && <div style={{ marginTop: 16 }}><Leaderboard entries={leaderboard} /></div>}
+      {showBoard && <div style={{ marginTop: 16 }}><Boards shared={account.board} local={leaderboard} showEmptyShared /></div>}
+
+      <AccountPanel account={account} place="result" />
     </div>
   );
 }

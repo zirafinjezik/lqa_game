@@ -3,6 +3,12 @@ import { SEGMENTS } from "../data/segments.js";
 export const ROUND_TIME = 30;
 export const SEV_POINTS = { Critical: 25, Major: 15, Minor: 10 };
 
+// Upper bound for one game: 7 error rounds answered perfectly at Critical
+// severity plus 3 clean passes, all with the full time bonus. The database
+// rejects anything above it (supabase/migrations/0001_shared_leaderboard.sql).
+const MAX_TIME_BONUS = Math.floor(ROUND_TIME * 0.5);
+export const MAX_SCORE = 7 * (Math.max(...Object.values(SEV_POINTS)) * 4 + MAX_TIME_BONUS) + 3 * (80 + MAX_TIME_BONUS);
+
 export function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
