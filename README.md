@@ -129,7 +129,7 @@ Scores are calculated in the browser. The database rejects impossible values (sc
 1. Create a Supabase project and run `supabase/migrations/0001_shared_leaderboard.sql` in the SQL editor.
 2. In Supabase, enable the GitHub provider under Authentication and copy its callback URL into a new GitHub OAuth app. The client ID and secret go into the Supabase provider settings, not into this repo.
 3. Add the site URL (and `http://localhost:5173` for local work) to the allowed redirect URLs in Supabase.
-4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (see `.env.example`). Both are public values; the row-level security policies are what protect the data.
+4. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`) in Vercel, then redeploy. Both are public values; the row-level security policies are what protect the data. The secret key (`sb_secret_...`) never goes into this project.
 
 ---
 

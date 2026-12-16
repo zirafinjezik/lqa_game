@@ -4,7 +4,7 @@ React 19 + Vite, no router, inline styles from `src/theme.js`. Pure logic lives 
 
 ## Backend (Supabase)
 
-Optional. With `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` unset, the app must behave exactly as a browser-only game and make no network requests.
+Optional. With `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` unset, the app must behave exactly as a browser-only game and make no network requests.
 
 - `src/lib/backend.js` is the only file that imports `@supabase/supabase-js`. It is loaded on demand from `src/lib/useAccount.js`.
 - Every backend failure falls back to localStorage. Nothing in the game loop may wait on the network.

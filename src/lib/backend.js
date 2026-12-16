@@ -1,10 +1,10 @@
 // The only file that talks to Supabase. Loaded on demand (see useAccount.js),
-// and only when config.js holds a project URL and anon key.
+// and only when config.js holds a project URL and publishable key.
 // Every function throws on failure; callers fall back to localStorage.
 import { createClient } from "@supabase/supabase-js";
-import { SUPABASE_URL, SUPABASE_ANON_KEY, TAXONOMY_VERSION } from "./config.js";
+import { SUPABASE_URL, SUPABASE_KEY, TAXONOMY_VERSION } from "./config.js";
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 function unwrap({ data, error }) {
   if (error) throw error;
